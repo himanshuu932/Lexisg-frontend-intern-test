@@ -1,5 +1,3 @@
-"use client"
-
 import { useState, useRef } from "react"
 import { ExternalLink, FileText, Loader2, Search, Paperclip, X, MessageCircle, Scale } from "lucide-react"
 
@@ -209,11 +207,9 @@ function App() {
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
       {/* Header */}
       <div className="bg-white/80 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-10">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-blue-600 to-blue-700 rounded-xl flex items-center justify-center shadow-lg">
-              <Scale className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
-            </div>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4">
+          <div className="flex items-space-between gap-3">
+         
             <div className="flex-1 min-w-0">
               <h1 className="text-lg sm:text-xl font-bold text-gray-900 truncate">Lexi Legal Assistant</h1>
               <p className="text-xs sm:text-sm text-gray-600 truncate">AI-powered legal research with citations</p>
@@ -225,7 +221,7 @@ function App() {
         </div>
       </div>
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-4 sm:py-6">
+      <div className=" mx-auto px-4 sm:px-6 py-4 sm:py-6">
         {/* Welcome Message */}
         {messages.length === 0 && (
           <div className="text-center py-8 sm:py-12">
@@ -249,18 +245,18 @@ function App() {
               <div key={index} className="space-y-4">
                 {message.type === "user" && (
                   <div className="flex justify-end">
-                    <div className="bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-2xl rounded-br-md px-4 py-3 max-w-[85%] sm:max-w-3xl shadow-lg">
+                    <div className="bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-2xl rounded-br-md px-4 py-3 max-w-[85%] sm:max-w-[65%]">
                       <p className="text-sm sm:text-base leading-relaxed whitespace-pre-wrap">{message.content}</p>
                     </div>
                   </div>
                 )}
 
                 {message.type === "thinking" && (
-                  <div className="flex items-center gap-3 text-gray-500 px-4">
+                  <div className="flex items-center gap-3 text-gray-500 px-4 ">
                     <div className="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
                       <Loader2 className="w-4 h-4 animate-spin" />
                     </div>
-                    <p className="text-sm italic">{message.content}</p>
+                    <p className="text-sm italic max-w-[85%] sm:max-w-[65%]">{message.content}</p>
                   </div>
                 )}
 
@@ -270,7 +266,7 @@ function App() {
                       <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-blue-700 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
                         <Scale className="w-4 h-4 text-white" />
                       </div>
-                      <div className="bg-white rounded-2xl rounded-bl-md border border-gray-200 p-4 sm:p-6 shadow-sm flex-1 max-w-[85%] sm:max-w-none">
+                      <div className="bg-white rounded-2xl rounded-bl-md border border-gray-200 p-4 sm:p-6 shadow-sm max-w-[85%] sm:max-w-[65%]">
                         <p className="text-gray-800 leading-relaxed text-sm sm:text-base">{message.content}</p>
                       </div>
                     </div>
@@ -282,7 +278,7 @@ function App() {
                           <p className="text-sm font-semibold text-gray-700">Supporting Citations</p>
                         </div>
                         {message.analysis.citations.map((citation, citIndex) => (
-                          <Card key={citIndex} className="bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200">
+                          <Card key={citIndex} className="bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200 max-w-[95%] sm:max-w-[65%]">
                             <CardContent className="p-4">
                               <div className="space-y-3">
                                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
